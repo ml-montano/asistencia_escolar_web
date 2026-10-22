@@ -1,0 +1,16 @@
+{
+  "name": "asistencia-escolar-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema web académico de asistencia escolar con roles Padre, Auxiliar y Administración.",
+  "main": "src/app.js",
+  "scripts": {
+    "db:init": "node --no-warnings scripts/init-db.js",
+    "start": "node --no-warnings src/app.js",
+    "dev": "node --no-warnings --watch src/app.js",
+    "test": "node --no-warnings --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

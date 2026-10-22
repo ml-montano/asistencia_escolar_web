@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Asistencia Escolar</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">AE</div><div><strong>Asistencia</strong><span>Escolar</span></div></div>
+      <nav id="nav" class="sidebar-nav" aria-label="Navegación principal"></nav>
+      <div class="sidebar-foot">
+        <div class="user-mini"><div id="avatar" class="avatar">U</div><div><strong id="sidebarName">Usuario</strong><span id="sidebarRole">Rol</span></div></div>
+        <button id="logoutBtn" class="btn ghost wide" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Abrir menú">☰</button>
+        <div><p id="pageEyebrow" class="eyebrow">Panel</p><h1 id="pageTitle">Inicio</h1></div>
+        <div class="topbar-actions"><span id="todayLabel" class="date-chip"></span><button id="profileQuick" class="btn secondary" type="button">Mi cuenta</button></div>
+      </header>
+
+      <main class="content">
+        <section id="view-dashboard" class="view active">
+          <div class="hero-card">
+            <div><p class="eyebrow">Resumen del sistema</p><h2 id="welcomeTitle">Bienvenido</h2><p id="welcomeText" class="muted">Consulta el estado general de la asistencia.</p></div>
+            <div class="hero-icon">✓</div>
+          </div>
+          <div id="statsGrid" class="stats-grid"></div>
+          <div class="panel-grid two">
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">Acceso rápido</p><h3>Funciones principales</h3></div></div><div id="quickActions" class="quick-actions"></div></article>
+            <article class="panel"><div class="panel-head"><div><p class="eyebrow">Flujo operativo</p><h3>Control de acceso y registro</h3></div></div><div class="flow-mini"><span>Usuario</span><b>→</b><span>Rol</span><b>→</b><span>Módulo</span><b>→</b><span>Registro</span></div><p class="muted small-text">Cada movimiento registrado actualiza el historial y notifica automáticamente a los apoderados vinculados.</p></article>
+          </div>
+        </section>
+
+        <section id="view-parent-children" class="view">
+          <div class="section-head"><div><p class="eyebrow">Padre / Apoderado</p><h2>Mis hijos e historial</h2><p class="muted">Selecciona un estudiante para consultar sus registros de entrada y salida.</p></div></div>
+          <div id="childrenGrid" class="cards-grid"></div>
+          <article class="panel top-gap">
+            <div class="panel-head wrap"><div><h3 id="childHistoryTitle">Historial de asistencia</h3><p class="muted">Selecciona un estudiante.</p></div><div class="filters compact"><select id="parentTypeFilter"><option value="">Todos</option><option>ENTRADA</option><option>SALIDA</option></select><input id="parentFrom" type="date"><input id="parentTo" type="date"><button id="parentFilterBtn" class="btn secondary" type="button">Filtrar</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Grado</th><th>Registrado por</th><th>Observación</th></tr></thead><tbody id="parentHistoryBody"><tr><td colspan="6" class="empty">Sin estudiante seleccionado.</td></tr></tbody></table></div>
+          </article>
+        </section>
+
+        <section id="view-parent-notifications" class="view">
+          <div class="section-head inline"><div><p class="eyebrow">Padre / Apoderado</p><h2>Notificaciones</h2><p class="muted">Avisos generados al registrar una entrada o salida.</p></div><button id="readAllBtn" class="btn secondary" type="button">Marcar todo como leído</button></div>
+          <div id="notificationList" class="notification-list"></div>
+        </section>
+
+        <section id="view-attendance-register" class="view">
+          <div class="section-head"><div><p class="eyebrow">Auxiliar / Administración</p><h2>Registrar asistencia</h2><p class="muted">Busca al estudiante por DNI o nombre y registra su entrada o salida.</p></div></div>
+          <div class="panel-grid register-layout">
+            <article class="panel">
+              <div class="panel-head"><div><h3>Búsqueda de estudiante</h3><p class="muted">Los resultados muestran únicamente estudiantes activos.</p></div></div>
+              <div class="search-row"><input id="studentSearch" placeholder="DNI, nombre o apellido"><button id="studentSearchBtn" class="btn primary" type="button">Buscar</button></div>
+              <div id="studentResults" class="result-list"></div>
+            </article>
+            <article class="panel selected-panel">
+              <div id="selectedStudentEmpty" class="empty-state"><div class="empty-icon">⌕</div><h3>Sin estudiante seleccionado</h3><p>Selecciona un resultado para registrar asistencia.</p></div>
+              <div id="selectedStudentPanel" class="hidden">
+                <div class="student-header"><div id="studentInitials" class="avatar large">EP</div><div><p class="eyebrow">Estudiante seleccionado</p><h3 id="selectedName"></h3><p id="selectedMeta" class="muted"></p></div></div>
+                <label class="field">Observación opcional<textarea id="attendanceNotes" maxlength="250" rows="3" placeholder="Ej. ingreso autorizado por coordinación"></textarea></label>
+                <div class="attendance-actions"><button id="entryBtn" class="btn success" type="button">Registrar ENTRADA</button><button id="exitBtn" class="btn danger" type="button">Registrar SALIDA</button></div>
+                <button id="editAcademicBtn" class="btn ghost wide" type="button">Editar nivel, grado y sección</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-attendance-history" class="view">
+          <div class="section-head"><div><p class="eyebrow">Consulta general</p><h2>Historial de asistencia</h2><p class="muted">Filtros por estudiante, tipo y rango de fechas.</p></div></div>
+          <article class="panel">
+            <div class="filters"><input id="historySearch" placeholder="DNI o estudiante"><select id="historyType"><option value="">Entrada y salida</option><option>ENTRADA</option><option>SALIDA</option></select><input id="historyFrom" type="date"><input id="historyTo" type="date"><button id="historyFilterBtn" class="btn primary" type="button">Aplicar filtros</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Estudiante</th><th>DNI</th><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Grado</th><th>Registrado por</th><th>Observación</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section id="view-admin-users" class="view">
+          <div class="section-head inline"><div><p class="eyebrow">Administración</p><h2>Usuarios, roles y accesos</h2><p class="muted">Crea cuentas, define el rol y habilita o quita el acceso.</p></div><button id="newUserBtn" class="btn primary" type="button">+ Nuevo usuario</button></div>
+          <article class="panel"><div class="filters"><input id="userSearch" placeholder="Buscar usuario, DNI o correo"><select id="userRoleFilter"><option value="">Todos los roles</option><option value="ADMIN">Administración</option><option value="AUXILIAR">Auxiliar</option><option value="PADRE">Padre</option></select><select id="userStatusFilter"><option value="">Todos</option><option value="ACTIVO">Activos</option><option value="INACTIVO">Sin acceso</option></select><button id="userFilterBtn" class="btn secondary" type="button">Buscar</button></div><div class="table-wrap"><table><thead><tr><th>Usuario</th><th>DNI</th><th>Nombre</th><th>Rol</th><th>Contacto</th><th>Acceso</th><th></th></tr></thead><tbody id="usersBody"></tbody></table></div></article>
+        </section>
+
+        <section id="view-admin-students" class="view">
+          <div class="section-head inline"><div><p class="eyebrow">Administración</p><h2>Gestión de estudiantes</h2><p class="muted">Administra datos académicos y el estado del registro.</p></div><button id="newStudentBtn" class="btn primary" type="button">+ Nuevo estudiante</button></div>
+          <article class="panel"><div class="filters"><input id="adminStudentSearch" placeholder="DNI, nombre, grado o sección"><select id="studentStatusFilter"><option value="">Todos</option><option value="ACTIVO">Activos</option><option value="INACTIVO">Inactivos</option></select><button id="adminStudentFilterBtn" class="btn secondary" type="button">Buscar</button></div><div class="table-wrap"><table><thead><tr><th>DNI</th><th>Estudiante</th><th>Nivel</th><th>Grado</th><th>Sección</th><th>Estado</th><th></th></tr></thead><tbody id="adminStudentsBody"></tbody></table></div></article>
+        </section>
+
+        <section id="view-admin-links" class="view">
+          <div class="section-head"><div><p class="eyebrow">Administración</p><h2>Vinculación padre–estudiante</h2><p class="muted">Define qué hijos puede consultar cada cuenta con rol Padre / Apoderado.</p></div></div>
+          <div class="panel-grid two">
+            <article class="panel"><h3>Crear vínculo</h3><div class="form-grid one"><label class="field">Padre / Apoderado<select id="linkParent"></select></label><label class="field">Estudiante<select id="linkStudent"></select></label><label class="field">Parentesco<input id="linkRelationship" value="Padre" maxlength="40"></label><label class="check-row"><input id="linkPrimary" type="checkbox" checked> Apoderado principal</label><button id="createLinkBtn" class="btn primary" type="button">Vincular</button></div></article>
+            <article class="panel"><div class="callout"><strong>Regla de acceso</strong><p>Un padre puede consultar únicamente estudiantes vinculados a su cuenta. El servidor valida la relación en cada consulta.</p></div></article>
+          </div>
+          <article class="panel top-gap"><div class="table-wrap"><table><thead><tr><th>Padre / Apoderado</th><th>Usuario</th><th>Estudiante</th><th>DNI</th><th>Parentesco</th><th></th></tr></thead><tbody id="linksBody"></tbody></table></div></article>
+        </section>
+
+        <section id="view-admin-audit" class="view">
+          <div class="section-head"><div><p class="eyebrow">Administración</p><h2>Auditoría del sistema</h2><p class="muted">Registro de operaciones relevantes para trazabilidad.</p></div></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Detalle</th><th>IP</th></tr></thead><tbody id="auditBody"></tbody></table></div></article>
+        </section>
+
+        <section id="view-profile" class="view">
+          <div class="section-head"><div><p class="eyebrow">Cuenta</p><h2>Mi perfil</h2><p class="muted">Actualiza tus datos de contacto y contraseña.</p></div></div>
+          <article class="panel profile-panel"><form id="profileForm"><div class="form-grid"><label class="field">Usuario<input id="profileUsername" disabled></label><label class="field">Rol<input id="profileRole" disabled></label><label class="field">Nombres<input id="profileName" disabled></label><label class="field">DNI<input id="profileDni" disabled></label><label class="field">Correo<input id="profileEmail" type="email"></label><label class="field">Teléfono<input id="profilePhone"></label></div><hr><h3>Cambiar contraseña</h3><p class="muted">Déjalo vacío si no deseas cambiarla.</p><div class="form-grid"><label class="field">Contraseña actual<input id="currentPassword" type="password"></label><label class="field">Nueva contraseña<input id="newPassword" type="password" minlength="6"></label></div><button class="btn primary" type="submit">Guardar cambios</button></form></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="modal" class="modal"><div class="modal-shell"><div class="modal-head"><div><p class="eyebrow">Formulario</p><h2 id="modalTitle">Editar</h2></div><button id="modalClose" class="icon-btn" type="button" aria-label="Cerrar">×</button></div><div id="modalBody"></div></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
