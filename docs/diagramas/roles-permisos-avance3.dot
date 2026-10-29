@@ -1,0 +1,13 @@
+digraph RBAC {
+  graph [bgcolor="white",rankdir="LR",pad="0.28",nodesep="0.55",ranksep="0.9",fontname="DejaVu Sans"];
+  node [shape=record,fontname="DejaVu Sans",fontsize=11,style="rounded,filled",fillcolor="#eff6ff",color="#94a3b8",penwidth=1.2];
+  edge [color="#64748b",arrowsize=0.7,fontname="DejaVu Sans",fontsize=9];
+  users [label="{users|PK id\lFK role_id\lusername (editable)\lstatus\lis_primary_admin\ldeleted_at (baja)\l}",fillcolor="#ecfdf5"];
+  roles [label="{roles|PK id\lcode (estable)\lname (editable)\ldescription (editable)\ldeleted_at (baja)\l}"];
+  role_permissions [label="{role_permissions|PK,FK role_id\lPK,FK permission_code\l}",fillcolor="#fef3c7"];
+  permissions [label="{permissions|PK code\lmodule\lname\ldescription\l}"];
+  users -> roles [label="N:1",dir=forward];
+  roles -> role_permissions [label="1:N"];
+  role_permissions -> permissions [label="N:1"];
+  subgraph cluster_legend {label="RBAC - Avance 3 | Permisos + validacion adicional del admin principal";labeljust=l;color="#cbd5e1";style="rounded";users;roles;role_permissions;permissions;}
+}

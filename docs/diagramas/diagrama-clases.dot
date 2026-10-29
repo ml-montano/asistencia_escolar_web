@@ -1,0 +1,22 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7, fontname="Arial"];
+  node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#98A2B3", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#667085"];
+
+  User [label="{Usuario|+ id\l+ username\l+ dni\l+ nombres\l+ apellidos\l+ email\l+ telefono\l+ estado\l|+ autenticar()\l+ actualizarPerfil()\l+ cambiarPassword()\l}"];
+  Role [label="{Rol|+ id\l+ codigo\l+ nombre\l|+ autorizar()\l}"];
+  Student [label="{Estudiante|+ id\l+ dni\l+ nombres\l+ apellidos\l+ nivel\l+ grado\l+ seccion\l+ estado\l|+ actualizarDatos()\l}"];
+  GuardianStudent [label="{VinculoApoderado|+ id\l+ parentesco\l+ principal\l|+ vincular()\l+ desvincular()\l}"];
+  Attendance [label="{Asistencia|+ id\l+ tipo\l+ fechaHora\l+ metodo\l+ observacion\l|+ registrar()\l+ consultar()\l}"];
+  Notification [label="{Notificacion|+ id\l+ titulo\l+ mensaje\l+ leida\l+ fecha\l|+ generar()\l+ marcarLeida()\l}"];
+  Audit [label="{Auditoria|+ id\l+ accion\l+ entidad\l+ detalle\l+ ip\l+ fecha\l|+ registrarEvento()\l}"];
+
+  Role -> User [label="1..*", arrowhead=none];
+  User -> GuardianStudent [label="padre", arrowhead=none];
+  Student -> GuardianStudent [label="estudiante", arrowhead=none];
+  Student -> Attendance [label="1..*", arrowhead=none];
+  User -> Attendance [label="registra", arrowhead=none];
+  Attendance -> Notification [label="genera", arrowhead=none];
+  User -> Notification [label="recibe", arrowhead=none];
+  User -> Audit [label="genera", arrowhead=none, style=dashed];
+}

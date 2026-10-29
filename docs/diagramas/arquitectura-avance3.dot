@@ -1,0 +1,14 @@
+digraph ARCH {
+  graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.48",ranksep="0.6",fontname="DejaVu Sans"];
+  node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#cbd5e1",fillcolor="#eff6ff",margin="0.20,0.11"];
+  edge [color="#475569",fontname="DejaVu Sans",fontsize=10];
+  web [label="Interfaz HTML / CSS / JS\nMenú dinámico: permisos del usuario",fillcolor="#ecfdf5"];
+  backend [label="Node.js - controladores y rutas HTTP\nAutenticación + CSRF + autorización RBAC"];
+  services [label="Servicios de negocio\nAsistencia, notificaciones, reportes"];
+  sqlite [label="SQLite\n10 tablas: usuarios, roles, permisos, asistencia...",fillcolor="#fef3c7"];
+  java [label="Motor Java 21 de reportes XLSX\nGuava + Commons CSV + Apache POI + Logback",fillcolor="#f5f3ff"];
+  web -> backend [label="HTTP/JSON"];
+  backend -> services;
+  services -> sqlite [label="SQL parametrizado"];
+  services -> java [label="CSV por stdin / XLSX por stdout"];
+}

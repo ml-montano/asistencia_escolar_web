@@ -1,0 +1,19 @@
+digraph Architecture {
+  graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.18,0.12"];
+  edge [color="#667085", penwidth=1.5, arrowsize=0.8];
+
+  browser [label="Navegador\nHTML · CSS · JavaScript", fillcolor="#EEF2FF", color="#3157D5"];
+  routes [label="Rutas / Controladores\nValidación HTTP + permisos", fillcolor="#F3F5F8", color="#667085"];
+  services [label="Servicios\nReglas de negocio", fillcolor="#ECFDF3", color="#16835D"];
+  repositories [label="Repositorios\nConsultas SQL parametrizadas", fillcolor="#FFF7E8", color="#A05A00"];
+  db [label="SQLite\nModelo relacional SQL", shape=cylinder, fillcolor="#FFF1F3", color="#C33A4A"];
+  audit [label="Auditoría\nTrazabilidad", fillcolor="#F8FAFC", color="#475467"];
+
+  browser -> routes [label="HTTP / JSON"];
+  routes -> services;
+  services -> repositories;
+  repositories -> db;
+  routes -> audit [style=dashed];
+  audit -> db [style=dashed];
+}

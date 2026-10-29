@@ -1,0 +1,17 @@
+{
+  "name": "asistencia-escolar-web",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Sistema web académico de asistencia escolar con administración principal y roles editables.",
+  "main": "src/app.js",
+  "scripts": {
+    "db:init": "node --no-warnings scripts/init-db.js",
+    "start": "node --no-warnings src/app.js",
+    "dev": "node --no-warnings --watch src/app.js",
+    "test": "node --no-warnings --test tests/*.test.js",
+    "smoke:api": "node --no-warnings scripts/smoke-http.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

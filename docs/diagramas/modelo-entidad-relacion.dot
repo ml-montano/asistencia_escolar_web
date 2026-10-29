@@ -1,0 +1,59 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.55, ranksep=0.8, fontname="Arial"];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#667085", arrowsize=0.8];
+
+  roles [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#3157D5">
+      <TR><TD BGCOLOR="#3157D5"><FONT COLOR="white"><B>ROLES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT">code</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="LEFT">description</TD></TR>
+    </TABLE>>];
+  users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#3157D5">
+      <TR><TD BGCOLOR="#3157D5"><FONT COLOR="white"><B>USERS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> role_id</TD></TR>
+      <TR><TD ALIGN="LEFT">username · dni</TD></TR><TR><TD ALIGN="LEFT">first_name · last_name</TD></TR>
+      <TR><TD ALIGN="LEFT">email · phone</TD></TR><TR><TD ALIGN="LEFT">password_hash · status</TD></TR>
+    </TABLE>>];
+  students [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#16835D">
+      <TR><TD BGCOLOR="#16835D"><FONT COLOR="white"><B>STUDENTS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">dni</TD></TR>
+      <TR><TD ALIGN="LEFT">first_name · last_name</TD></TR><TR><TD ALIGN="LEFT">level · grade · section</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR>
+    </TABLE>>];
+  links [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#6F50D8">
+      <TR><TD BGCOLOR="#6F50D8"><FONT COLOR="white"><B>GUARDIAN_STUDENTS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> guardian_user_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> student_id</TD></TR>
+      <TR><TD ALIGN="LEFT">relationship · is_primary</TD></TR>
+    </TABLE>>];
+  attendance [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#A05A00">
+      <TR><TD BGCOLOR="#A05A00"><FONT COLOR="white"><B>ATTENDANCE_RECORDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> student_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> registered_by_user_id</TD></TR>
+      <TR><TD ALIGN="LEFT">type · registered_at</TD></TR><TR><TD ALIGN="LEFT">method · notes</TD></TR>
+    </TABLE>>];
+  notifications [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#C33A4A">
+      <TR><TD BGCOLOR="#C33A4A"><FONT COLOR="white"><B>NOTIFICATIONS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> recipient_user_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> student_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> attendance_record_id</TD></TR>
+      <TR><TD ALIGN="LEFT">title · message · is_read</TD></TR>
+    </TABLE>>];
+  audit [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#475467">
+      <TR><TD BGCOLOR="#475467"><FONT COLOR="white"><B>AUDIT_LOGS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR>
+      <TR><TD ALIGN="LEFT">action · entity_type · entity_id</TD></TR><TR><TD ALIGN="LEFT">details · ip_address · created_at</TD></TR>
+    </TABLE>>];
+
+  roles -> users [label="1 : N"];
+  users -> links [label="1 : N\nPadre"];
+  students -> links [label="1 : N"];
+  students -> attendance [label="1 : N"];
+  users -> attendance [label="1 : N\nregistra"];
+  users -> notifications [label="1 : N\nrecibe"];
+  students -> notifications [label="1 : N"];
+  attendance -> notifications [label="1 : N"];
+  users -> audit [label="1 : N", style=dashed];
+}

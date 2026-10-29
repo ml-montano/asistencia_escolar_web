@@ -1,0 +1,22 @@
+digraph Conceptual {
+  graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.6, ranksep=0.8, fontname="Arial", label="Modelo conceptual de datos", labelloc="t", fontsize=17];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#667085", fontname="Arial", fontsize=11, margin="0.18,0.12"];
+  edge [fontname="Arial", fontsize=9, color="#667085", arrowsize=0.75];
+
+  Rol [fillcolor="#EEF2FF", color="#3157D5"];
+  Usuario [fillcolor="#EEF2FF", color="#3157D5"];
+  Estudiante [fillcolor="#ECFDF3", color="#16835D"];
+  Vinculo [label="Vinculación\nPadre–Estudiante", fillcolor="#F3EEFF", color="#6F50D8"];
+  Asistencia [fillcolor="#FFF7E8", color="#A05A00"];
+  Notificacion [fillcolor="#FFF1F3", color="#C33A4A"];
+  Auditoria [fillcolor="#F3F5F8", color="#475467"];
+
+  Rol -> Usuario [label="clasifica 1:N"];
+  Usuario -> Vinculo [label="padre 1:N"];
+  Estudiante -> Vinculo [label="1:N"];
+  Estudiante -> Asistencia [label="posee 1:N"];
+  Usuario -> Asistencia [label="registra 1:N"];
+  Asistencia -> Notificacion [label="genera 1:N"];
+  Usuario -> Notificacion [label="recibe 1:N"];
+  Usuario -> Auditoria [label="genera 1:N", style=dashed];
+}

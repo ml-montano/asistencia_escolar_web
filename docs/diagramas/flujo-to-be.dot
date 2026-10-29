@@ -1,0 +1,15 @@
+digraph TOBE {
+  graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.5, fontname="Arial", label="TO-BE · Sistema web de asistencia", labelloc="t", fontsize=16];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#98A2B3", fontname="Arial", fontsize=10];
+  edge [color="#667085", arrowsize=0.8];
+  a [label="Auxiliar\ninicia sesión", fillcolor="#EEF2FF", color="#3157D5"];
+  b [label="Busca\nestudiante"];
+  c [label="Selecciona\nENTRADA / SALIDA"];
+  d [label="Servidor valida\nrol y datos", shape=diamond, fillcolor="#FFF7E8", color="#A05A00"];
+  e [label="SQL registra\nfecha, hora y usuario", fillcolor="#ECFDF3", color="#16835D"];
+  f [label="Genera\nnotificación"];
+  g [label="Padre consulta\nasistencia"];
+  h [label="Administración revisa\nhistorial y auditoría"];
+  a -> b -> c -> d -> e -> f -> g;
+  e -> h;
+}

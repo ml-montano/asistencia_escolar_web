@@ -1,0 +1,26 @@
+digraph FullER {
+  graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.25",ranksep="0.8",fontname="DejaVu Sans",splines=polyline];
+  node [shape=record,style="rounded,filled",color="#94a3b8",penwidth=1,fillcolor="#eff6ff",fontname="DejaVu Sans",fontsize=10];
+  edge [color="#64748b",arrowsize=0.65,fontname="DejaVu Sans",fontsize=9];
+  roles [label="{roles|PK id\lcode UNIQUE\lname\ldescription\ldeleted_at (baja)\l}",fillcolor="#dbeafe"];
+  permissions [label="{permissions|PK code\lmodule\lname\ldescription\l}",fillcolor="#dbeafe"];
+  role_permissions [label="{role_permissions|PK/FK role_id\lPK/FK permission_code\l}",fillcolor="#fef3c7"];
+  users [label="{users|PK id\lFK role_id\lusername UNIQUE\ldni\lpassword_hash\lstatus\lis_primary_admin\ldeleted_at (baja)\l}",fillcolor="#ecfdf5"];
+  students [label="{students|PK id\ldni UNIQUE\lfirst_name\llast_name\llevel/grade/section\lstatus\l}",fillcolor="#ecfdf5"];
+  guardian_students [label="{guardian_students|PK id\lFK guardian_user_id\lFK student_id\lrelationship\l}"];
+  attendance_records [label="{attendance_records|PK id\lFK student_id\lFK registered_by_user_id\ltype\lregistered_at\l}"];
+  notifications [label="{notifications|PK id\lFK recipient_user_id\lFK student_id\lFK attendance_record_id\lis_read\l}"];
+  audit_logs [label="{audit_logs|PK id\lFK user_id\laction\lentity_type\lcreated_at\l}"];
+  schema_migrations [label="{schema_migrations|PK version\lapplied_at\l}",fillcolor="#f8fafc"];
+  users -> roles;
+  role_permissions -> roles;
+  role_permissions -> permissions;
+  guardian_students -> users;
+  guardian_students -> students;
+  attendance_records -> users;
+  attendance_records -> students;
+  notifications -> users;
+  notifications -> students;
+  notifications -> attendance_records;
+  audit_logs -> users;
+}

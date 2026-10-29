@@ -1,0 +1,23 @@
+digraph Physical {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.65, fontname="Arial", label="Modelo físico SQL (SQLite)", labelloc="t", fontsize=17];
+  node [shape=record, style="rounded,filled", fillcolor="#FCFCFD", color="#98A2B3", fontname="Consolas", fontsize=9];
+  edge [color="#667085", arrowsize=0.7];
+
+  roles [label="{roles|PK id INTEGER\lcode TEXT UNIQUE\lname TEXT\ldescription TEXT\l}"];
+  users [label="{users|PK id INTEGER\lFK role_id INTEGER\lusername TEXT UNIQUE\ldni TEXT UNIQUE\lfirst_name TEXT\llast_name TEXT\lemail TEXT UNIQUE\lphone TEXT\lpassword_salt TEXT\lpassword_hash TEXT\lstatus TEXT\lcreated_at TEXT\lupdated_at TEXT\l}"];
+  students [label="{students|PK id INTEGER\ldni TEXT UNIQUE\lfirst_name TEXT\llast_name TEXT\llevel TEXT\lgrade TEXT\lsection TEXT\lstatus TEXT\lcreated_at TEXT\lupdated_at TEXT\l}"];
+  links [label="{guardian_students|PK id INTEGER\lFK guardian_user_id INTEGER\lFK student_id INTEGER\lrelationship TEXT\lis_primary INTEGER\lcreated_at TEXT\lUNIQUE guardian + student\l}"];
+  attendance [label="{attendance_records|PK id INTEGER\lFK student_id INTEGER\ltype TEXT\lregistered_at TEXT\lFK registered_by_user_id INTEGER\lmethod TEXT\lnotes TEXT\lcreated_at TEXT\l}"];
+  notifications [label="{notifications|PK id INTEGER\lFK recipient_user_id INTEGER\lFK student_id INTEGER\lFK attendance_record_id INTEGER\ltitle TEXT\lmessage TEXT\lis_read INTEGER\lcreated_at TEXT\l}"];
+  audit [label="{audit_logs|PK id INTEGER\lFK user_id INTEGER NULL\laction TEXT\lentity_type TEXT\lentity_id INTEGER\ldetails TEXT\lip_address TEXT\lcreated_at TEXT\l}"];
+
+  roles -> users;
+  users -> links;
+  students -> links;
+  users -> attendance;
+  students -> attendance;
+  users -> notifications;
+  students -> notifications;
+  attendance -> notifications;
+  users -> audit [style=dashed];
+}

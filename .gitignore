@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.log
+database/asistencia.db
+database/asistencia.db-shm
+database/asistencia.db-wal
+.DS_Store
+
+java-report/target/
+java-report/dependency-reduced-pom.xml
+*.jar

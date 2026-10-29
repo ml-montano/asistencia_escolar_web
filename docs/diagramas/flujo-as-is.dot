@@ -1,0 +1,12 @@
+digraph ASIS {
+  graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.5, fontname="Arial", label="AS-IS · Proceso manual", labelloc="t", fontsize=16];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#98A2B3", fontname="Arial", fontsize=10];
+  edge [color="#667085", arrowsize=0.8];
+  a [label="Estudiante\ningresa / sale"];
+  b [label="Auxiliar anota\nregistro manual"];
+  c [label="Información queda\nen documento separado"];
+  d [label="Padre consulta\npor llamada o mensaje"];
+  e [label="Administración busca\ny consolida datos"];
+  f [label="Consulta histórica\nlenta o dispersa"];
+  a -> b -> c -> d -> e -> f;
+}
